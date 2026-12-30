@@ -1,0 +1,19 @@
+# Godot
+.godot/
+.import/
+export.cfg
+
+# C# / .NET
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+
+# JetBrains Rider / IntelliJ
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

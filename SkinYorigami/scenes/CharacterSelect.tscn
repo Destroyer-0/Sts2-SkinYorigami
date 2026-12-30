@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0cvbdsn1qlx"]
+
+[ext_resource type="Texture2D" uid="uid://b6atnt4jt2yi0" path="res://SkinYorigami/images/character_select/01_r.png" id="1_qgmte"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sisters"]
+atlas = ExtResource("1_qgmte")
+region = Rect2(344, 20, 232, 342)
+filter_clip = true
+
+[sub_resource type="Gradient" id="Gradient_udy4j"]
+colors = PackedColorArray(0.58146393, 0.27658287, 0, 1, 0.07231444, 0.025611974, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5wk60"]
+gradient = SubResource("Gradient_udy4j")
+fill_to = Vector2(0, 1)
+
+[node name="CharacterSelect" type="TextureRect"]
+offset_right = 88.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_sisters")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_5wk60")

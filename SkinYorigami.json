@@ -1,0 +1,11 @@
+{
+  "id": "SkinYorigami",
+  "name": "依神姐妹皮肤",
+  "description": "依神女苑&紫苑",
+  "version": "1.0.0",
+  "min_game_version": "0.115.0",
+  "has_dll": true,
+  "has_pck": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

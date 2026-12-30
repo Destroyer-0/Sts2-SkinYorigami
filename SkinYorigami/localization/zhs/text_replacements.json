@@ -1,0 +1,15 @@
+{
+  "raw_replacements": [
+    { "from": "亡灵契约师", "to": "依神女苑" },
+    { "from": "奥斯提", "to": "紫苑" }
+  ],
+  "formatted_replacements": [
+    {
+      "from": "依神女苑&紫苑",
+      "to": "依神女苑",
+      "exclude": [
+        { "table": "characters", "keys": ["NECROBINDER.title", "NECROBINDER.shortTitle"] }
+      ]
+    }
+  ]
+}
