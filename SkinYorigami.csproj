@@ -12,7 +12,11 @@
     <Reference Include="sts2" HintPath="$(GameData)\sts2.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(GameData)\0Harmony.dll" Private="false" />
   </ItemGroup>
-  <Target Name="StageMod" AfterTargets="Build">
-    <Copy SourceFiles="$(TargetPath);SkinYorigami.json" DestinationFolder="dist/SkinYorigami" />
+  <Target Name="Copy Mod" AfterTargets="PostBuildEvent">
+    <Message Text="Copying mod to Slay the Spire 2 mods folder..." Importance="high" />
+    <MakeDir Directories="$(Sts2Dir)\mods\" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Sts2Dir)\mods\$(MSBuildProjectName)\" />
+    <Copy SourceFiles="$(MSBuildProjectName).json"
+      DestinationFolder="$(Sts2Dir)/mods/$(MSBuildProjectName)/" />
   </Target>
 </Project>

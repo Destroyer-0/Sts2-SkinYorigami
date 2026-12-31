@@ -61,28 +61,24 @@ internal static class LocalizationPatch
     }
 
     // SmartFormat can insert a character title after the raw lookup.
-    [HarmonyPostfix, HarmonyPatch(typeof(LocString), nameof(LocString.GetFormattedText))]
-    private static void InText(LocString __instance, ref string __result)
-    {
-        if (string.IsNullOrEmpty(__result)) return;
-        var config = GetConfig(LocManager.Instance?.Language);
-        if (config?.FormattedReplacements == null) return;
-
-        foreach (var rule in config.FormattedReplacements)
-        {
-            if (string.IsNullOrEmpty(rule.From) || !__result.Contains(rule.From)) continue;
-            if (IsExcluded(rule.Exclude, __instance.LocTable, __instance.LocEntryKey)) continue;
-            __result = __result.Replace(rule.From, rule.To ?? string.Empty);
-        }
-    }
+    // [HarmonyPostfix, HarmonyPatch(typeof(LocString), nameof(LocString.GetFormattedText))]
+    // private static void InText(LocString __instance, ref string __result)
+    // {
+    //     if (string.IsNullOrEmpty(__result)) return;
+    //     var config = GetConfig(LocManager.Instance?.Language);
+    //
+    //     foreach (var rule in config.FormattedReplacements)
+    //     {
+    //         if (string.IsNullOrEmpty(rule.From) || !__result.Contains(rule.From)) continue;
+    //         if (IsExcluded(rule.Exclude, __instance.LocTable, __instance.LocEntryKey)) continue;
+    //         __result = __result.Replace(rule.From, rule.To ?? string.Empty);
+    //     }
+    // }
 
     private sealed class ReplacementConfig
     {
         [JsonPropertyName("raw_replacements")]
         public List<ReplacementRule>? RawReplacements { get; set; }
-
-        [JsonPropertyName("formatted_replacements")]
-        public List<FormattedReplacementRule>? FormattedReplacements { get; set; }
     }
 
     private sealed class ReplacementRule

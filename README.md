@@ -18,7 +18,7 @@
 dotnet build SkinYorigami.csproj
 ```
 
-构建完成后，dll 与 `SkinYorigami.json` 会被暂存至 `dist/SkinYorigami`；
+构建成功后，`SkinYorigami.dll` 与 `SkinYorigami.json` 会自动复制到游戏安装目录下的 `mods\SkinYorigami`。
 在 Godot 4.5（C#）中使用 `export_presets.cfg` 的预设即可导出 `.pck`。
 
 ## 项目结构

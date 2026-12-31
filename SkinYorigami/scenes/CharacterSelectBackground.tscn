@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dcjo285ohr532" path="res://SkinYorigami/images/character_select/background.png" id="1_bg"]
 [ext_resource type="PackedScene" path="res://SkinYorigami/scenes/backgrounds/yorigami_background.tscn" id="3_map"]
-[ext_resource type="Texture2D" uid="uid://dw7mmvhlbdd21" path="res://SkinYorigami/images/character_select/icon.png" id="3_scgtx"]
+[ext_resource type="PackedScene" path="res://SkinYorigami/scenes/YorigamiPortrait.tscn" id="4_portrait"]
 
 [node name="CharacterSelectBackground" type="Control"]
 layout_mode = 3
@@ -40,19 +40,20 @@ texture = ExtResource("1_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Yorigami2" type="TextureRect" parent="."]
+[node name="Yorigami2" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2005.0
-offset_top = -865.0
-offset_right = -1365.0
-offset_bottom = -505.0
+offset_left = -2140.0
+offset_top = -1050.0
+offset_right = -1500.0
+offset_bottom = -690.0
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(2, 2)
+scale = Vector2(2.5, 2.5)
 mouse_filter = 2
-texture = ExtResource("3_scgtx")
+
+[node name="YorigamiPortrait" parent="Yorigami2" instance=ExtResource("4_portrait")]
